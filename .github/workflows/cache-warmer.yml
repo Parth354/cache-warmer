@@ -1,0 +1,35 @@
+name: Cache Warmer
+
+on:
+  schedule:
+    # 6:00 PM IST = 12:30 PM UTC (IST is UTC+5:30)
+    - cron: '30 12 * * *'
+  workflow_dispatch: # allows manual trigger from GitHub UI
+
+jobs:
+  warm-cache:
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        site:
+          - https://photowhoa.com
+          - https://dealfuel.com
+          - https://wplegalpages.com
+          - https://cyberchimps.com
+      fail-fast: false # continue other sites even if one fails
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run Cache Warmer for ${{ matrix.site }}
+        run: node cache-warmer.js --site ${{ matrix.site }}

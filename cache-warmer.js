@@ -37,7 +37,7 @@ const DEFAULT_CONFIG = {
   site: null,
   sitemap_path: "/sitemap.xml",
   user_agent: "CacheWarmerBot/1.0",
-  concurrency: 2,
+  concurrency: 3,
   timeout_ms: 5000,
   retry_attempts: 2,
   retry_delay_ms: 1000,
